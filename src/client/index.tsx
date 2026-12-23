@@ -1355,6 +1355,8 @@ html[data-windows-titlebar] .dsh-session-control-monitor-root{top:calc((var(--ds
         ctx.slots.register(
           {
             name: "conversation.input.activity",
+            // The official voice control takes precedence at priority 0.
+            priority: 10,
             locale: NS,
             inject: (sessionId: SessionId): PauseInjected => ({
               hooks: { pausePhases },

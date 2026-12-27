@@ -90,4 +90,38 @@ describe("client artifact", () => {
     ]);
     expect([...required].sort()).toEqual(["@deepseek-ai/dsh-client-ui-primitives", "react"]);
   });
+
+  it.each([false, true])(
+    "lets voice input shadow the pause control whichever plugin registers first (%s)",
+    (voiceFirst) => {
+      const [registration] = load();
+      const plugin = registration?.factory((specifier) => platform[specifier]) as PluginLike;
+      const activity = "conversation.input.activity";
+      const priorities = new Map<number, string>();
+      const register = (priority: number, owner: string) => {
+        if (priorities.has(priority)) throw new Error(`duplicate priority ${priority}`);
+        priorities.set(priority, owner);
+        return () => priorities.delete(priority);
+      };
+      const selected = () => priorities.get(Math.min(...priorities.keys()));
+      let removeVoice: () => void = () => {};
+      if (voiceFirst) removeVoice = register(0, "voice");
+      plugin.apply({
+        effect: () => {},
+        slots: {
+          inject: (name: string, install: () => unknown) => {
+            if (name === activity) install();
+          },
+          register: ({ priority = 0 }: { priority?: number }) => register(priority, "pause"),
+        },
+      });
+      if (!voiceFirst) {
+        expect(selected()).toBe("pause");
+        removeVoice = register(0, "voice");
+      }
+      expect(selected()).toBe("voice");
+      removeVoice();
+      expect(selected()).toBe("pause");
+    },
+  );
 });

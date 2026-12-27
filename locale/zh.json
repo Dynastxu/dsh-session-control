@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "会话控制组件集",
-    "description": "DeepSeek Harness 的一组会话控制组件。各组件分别说明自身的功能，可在插件页按需启用或停用。"
+    "description": "DeepSeek Harness 的一系列会话控制组件。"
   }
 }

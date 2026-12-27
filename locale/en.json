@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Session control components",
-    "description": "A suite of session-control components for DeepSeek Harness. Each component is described separately; enable or disable the components you need in Plugins."
+    "description": "A suite of session-control components for DeepSeek Harness."
   }
 }

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Pause and conversation monitor",
+    "description": "Safely pause a running conversation and its subagents before their next model request, continue them from that point, use /pause, and watch or control every conversation from a title-bar or floating status bar."
+  }
+}

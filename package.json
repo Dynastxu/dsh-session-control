@@ -1,11 +1,15 @@
 {
   "name": "@dynastxu/dsh-session-control",
   "version": "0.2.3",
-  "description": "Session control: safe pause for a running Session and its subagents, plus a title-bar or floating status bar that flags the conversations waiting for your response, and pauses, continues, or stops the running, paused, and unviewed ones.",
+  "description": "A suite of session-control components for DeepSeek Harness. See each component's own description for what it does.",
   "keywords": [
     "dsh",
     "dsh-bundle",
-    "dsh-plugin"
+    "dsh-plugin",
+    "move",
+    "session-control",
+    "session-relocate",
+    "workspace"
   ],
   "homepage": "https://github.com/Dynastxu/dsh-session-control",
   "bugs": "https://github.com/Dynastxu/dsh-session-control/issues",
@@ -20,13 +24,14 @@
     "cordis.patch.yml",
     "locale",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "README.zh.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
-    "./client": "./lib/client.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg",
@@ -36,7 +41,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "vite build && vite build --config vite.client.config.ts",
+    "build": "pnpm --filter @dynastxu/dsh-session-pause build && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "lint": "oxlint .",
@@ -44,23 +49,28 @@
     "format:check": "oxfmt --check .",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm build && pnpm test"
   },
+  "dependencies": {
+    "@dynastxu/dsh-session-pause": "workspace:*",
+    "dsh-session-relocate": "0.3.10"
+  },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.1.0",
-    "@deepseek-ai/dsh-agent": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-api-remotes": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-api-session-controller": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-locale": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-store": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-conversation": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-layout": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-primitives": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-renderer": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-session": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-slots": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-client-ui-workspace": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-commands": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-llm": "^0.2.2-rc.5",
-    "@deepseek-ai/dsh-session": "^0.2.2-rc.5",
+    "@deepseek-ai/cordis": "^4.3.0",
+    "@deepseek-ai/dsh-agent": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-api-remotes": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-api-session-controller": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-locale": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-store": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-conversation": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-layout": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-session": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-session-status": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-workspace": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-commands": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-llm": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-session": "^0.4.0-rc.1",
     "@types/node": "^24.19.2",
     "@types/react": "^18.3.31",
     "oxfmt": "^0.79.0",
@@ -70,6 +80,10 @@
     "vite": "^8.3.8",
     "vitest": "^5.1.1"
   },
+  "bundledDependencies": [
+    "@dynastxu/dsh-session-pause",
+    "dsh-session-relocate"
+  ],
   "engines": {
     "node": ">=22.19.0"
   },
@@ -77,15 +91,6 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "inject": [
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-workspace",
-        "@deepseek-ai/dsh-client-ui-primitives"
-      ]
     }
   }
 }

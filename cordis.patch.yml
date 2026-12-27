@@ -1,3 +1,7 @@
 - insert:
-    - id: session-control
-      name: "@dynastxu/dsh-session-control"
+    - id: session-pause
+      name: "@dynastxu/dsh-session-pause"
+    - id: session-move
+      name: "dsh-session-relocate"
+      config:
+        bridgePrefix: /api/dsh-session-relocate

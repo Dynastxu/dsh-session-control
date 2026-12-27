@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import type { Context } from "@deepseek-ai/cordis";
-import { PAUSE_COMMAND, apply } from "../src/index";
+import { PAUSE_COMMAND, apply } from "../packages/session-pause/src/index";
 
 /** One message the Host notices; only the fields these cases read are modeled. */
 interface NoticeLike {

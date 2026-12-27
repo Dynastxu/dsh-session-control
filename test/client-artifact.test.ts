@@ -8,7 +8,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const source = readFileSync(new URL("../lib/client.js", import.meta.url), "utf8");
+const source = readFileSync(
+  new URL("../packages/session-pause/lib/client.js", import.meta.url),
+  "utf8",
+);
 
 /** The plugin object one registration factory returns. */
 interface PluginLike {
@@ -67,7 +70,7 @@ describe("client artifact", () => {
   it("registers one module under the package id", () => {
     const registrations = load();
     expect(registrations).toHaveLength(1);
-    expect(registrations[0]?.id).toBe("@dynastxu/dsh-session-control");
+    expect(registrations[0]?.id).toBe("@dynastxu/dsh-session-pause");
     expect(typeof registrations[0]?.factory).toBe("function");
   });
 

@@ -1,5 +1,5 @@
 /**
- * Browser half of `@dynastxu/dsh-session-control`.
+ * Browser half of `@dynastxu/dsh-session-pause`.
  *
  * Two entries share one pause-phase observable and one command vocabulary:
  *
@@ -19,7 +19,7 @@
  * concatenates plugin bundles into shared scripts, so every declaration stays
  * inside the factory closure and the artifact leaves no global binding behind.
  *
- * @module @dynastxu/dsh-session-control/client
+ * @module @dynastxu/dsh-session-pause/client
  */
 
 import type { PointerEvent as ReactPointerEvent, ReactElement } from "react";
@@ -37,6 +37,9 @@ import type {} from "@deepseek-ai/dsh-client-ui-layout/client";
 // Type-only: the renderer-owned slots service on the client Context.
 import type {} from "@deepseek-ai/dsh-client-ui-renderer/client";
 import type {} from "@deepseek-ai/dsh-client-ui-session/client";
+// Type-only: DSH 0.4 publishes the Session status table hook (running, pending
+// interaction, unread completion) through this package's global standard props.
+import type {} from "@deepseek-ai/dsh-client-ui-session-status/client";
 import type {} from "@deepseek-ai/dsh-client-ui-workspace/client";
 import type {} from "@deepseek-ai/dsh-client-locale/client";
 import type {} from "@deepseek-ai/dsh-api-remotes/client";
@@ -90,7 +93,7 @@ declare module "@deepseek-ai/dsh-client-ui-slots" {
 }
 
 window.__ModuleLoader__.load({
-  id: "@dynastxu/dsh-session-control",
+  id: "@dynastxu/dsh-session-pause",
   factory(require) {
     /**
      * Dictionary namespace owned by this plugin.

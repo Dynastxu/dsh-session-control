@@ -28,16 +28,22 @@
   },
   "overrides": [
     {
-      "files": ["test/**/*.ts", "*.config.ts"],
-      "env": { "node": true }
+      "files": ["test/**/*.ts", "*.config.ts", "packages/*/vite*.config.ts"],
+      "env": {
+        "node": true
+      }
     },
     {
-      "files": ["src/index.ts"],
-      "env": { "node": true }
+      "files": ["src/index.ts", "packages/session-pause/src/index.ts"],
+      "env": {
+        "node": true
+      }
     },
     {
-      "files": ["src/client/**/*.tsx"],
-      "env": { "browser": true }
+      "files": ["packages/session-pause/src/client/**/*.tsx"],
+      "env": {
+        "browser": true
+      }
     }
   ]
 }

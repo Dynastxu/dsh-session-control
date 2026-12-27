@@ -14,5 +14,12 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["src", "test", "vite.config.ts", "vite.client.config.ts", "vitest.config.ts"]
+  "include": [
+    "src",
+    "packages/session-pause/src",
+    "test",
+    "vite.config.ts",
+    "packages/session-pause/vite*.config.ts",
+    "vitest.config.ts"
+  ]
 }

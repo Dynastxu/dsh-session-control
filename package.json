@@ -1,6 +1,6 @@
 {
   "name": "@dynastxu/dsh-session-control",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "A suite of session-control components for DeepSeek Harness. See each component's own description for what it does.",
   "keywords": [
     "dsh",

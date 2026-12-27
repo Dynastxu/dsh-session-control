@@ -1,0 +1,54 @@
+{
+  "name": "@dynastxu/dsh-session-move-tools",
+  "version": "0.3.2",
+  "description": "Model-facing session movement tools: lets a conversation move its own workspace to another folder, with optional child-session movement and automatic workspace creation.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "move",
+    "session",
+    "tool",
+    "workspace"
+  ],
+  "homepage": "https://github.com/Dynastxu/dsh-session-control",
+  "bugs": "https://github.com/Dynastxu/dsh-session-control/issues",
+  "license": "MIT",
+  "author": "Dynastxu <151742029+dynastxu@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dynastxu/dsh-session-control.git",
+    "directory": "packages/session-move-tools"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "icon.svg",
+    "README.md"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build && vite build --config vite.client.config.ts"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.3.0"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  }
+}

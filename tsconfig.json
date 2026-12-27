@@ -16,10 +16,10 @@
   },
   "include": [
     "src",
-    "packages/session-pause/src",
+    "packages/*/src",
     "test",
     "vite.config.ts",
-    "packages/session-pause/vite*.config.ts",
+    "packages/*/vite*.config.ts",
     "vitest.config.ts"
   ]
 }

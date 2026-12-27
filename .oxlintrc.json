@@ -34,13 +34,13 @@
       }
     },
     {
-      "files": ["src/index.ts", "packages/session-pause/src/index.ts"],
+      "files": ["src/index.ts", "packages/*/src/index.ts"],
       "env": {
         "node": true
       }
     },
     {
-      "files": ["packages/session-pause/src/client/**/*.tsx"],
+      "files": ["packages/*/src/client/**/*.{ts,tsx}"],
       "env": {
         "browser": true
       }

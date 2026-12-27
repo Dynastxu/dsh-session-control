@@ -51,7 +51,7 @@ const platform: Record<string, unknown> = {
  * Evaluate the artifact with the loader global installed.
  * @returns the registrations the artifact published.
  */
-function load(): Registration[] {
+function load(artifact: string = source): Registration[] {
   const registrations: Registration[] = [];
   const holder = globalThis as { window?: unknown };
   const previous = holder.window;
@@ -59,7 +59,7 @@ function load(): Registration[] {
     __ModuleLoader__: { load: (registration: Registration) => registrations.push(registration) },
   };
   try {
-    new Function(source)();
+    new Function(artifact)();
   } finally {
     holder.window = previous;
   }
@@ -127,4 +127,39 @@ describe("client artifact", () => {
       expect(selected()).toBe("pause");
     },
   );
+});
+
+const toolsSource = readFileSync(
+  new URL("../packages/session-move-tools/lib/client.js", import.meta.url),
+  "utf8",
+);
+
+describe("session-move-tools client artifact", () => {
+  it("registers its module id and the session-move-tools row setting", () => {
+    const registrations = load(toolsSource);
+    expect(registrations).toHaveLength(1);
+    expect(registrations[0]?.id).toBe("@dynastxu/dsh-session-move-tools");
+    const required: string[] = [];
+    const plugin = registrations[0]?.factory((specifier) => {
+      required.push(specifier);
+      const module = platform[specifier];
+      if (module === undefined) throw new Error(`unexpected platform module: ${specifier}`);
+      return module;
+    }) as PluginLike;
+    expect(typeof plugin.apply).toBe("function");
+    expect([...required]).toEqual(["react"]);
+    const slots = new Map<string, { spec: Record<string, unknown>; component: unknown }>();
+    plugin.apply({
+      slots: {
+        inject: (_name: string, factory: () => unknown) => factory(),
+        register: (spec: Record<string, unknown>, component: unknown) => {
+          slots.set(String(spec.key), { spec, component });
+          return () => {};
+        },
+      },
+    });
+    const entry = slots.get("@dynastxu/dsh-session-control#session-move-tools");
+    expect(entry?.spec.name).toBe("plugins.row.config");
+    expect(typeof entry?.component).toBe("function");
+  });
 });

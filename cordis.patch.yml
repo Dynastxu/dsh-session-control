@@ -5,3 +5,6 @@
       name: "dsh-session-relocate"
       config:
         bridgePrefix: /api/dsh-session-relocate
+    - id: session-move-tools
+      name: "@dynastxu/dsh-session-move-tools"
+      disabled: true

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session move tools",
+    "description": "Gives the model a tool to move this conversation to another workspace folder, optionally with its subagent conversations. Moving inside the current workspace needs no extra permission; moving elsewhere needs full access. A setting controls whether an unknown target folder may be created as a new workspace automatically."
+  }
+}

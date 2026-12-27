@@ -1,8 +1,9 @@
 /**
  * Bundle layout: the package-root `@dynastxu/dsh-session-control` is only a
- * bundle. Its two component rows are carried in the tarball through
- * `bundledDependencies`: `@dynastxu/dsh-session-pause` (local workspace package)
- * and `dsh-session-relocate` (unmodified upstream package).
+ * bundle. Its three component rows are carried in the tarball through
+ * `bundledDependencies`: `@dynastxu/dsh-session-pause` and
+ * `@dynastxu/dsh-session-move-tools` (local workspace packages) plus the
+ * `dsh-session-relocate` upstream package.
  */
 
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -15,7 +16,7 @@ const read = (path: string): string => readFileSync(join(root, path), "utf8");
 const json = (path: string): Record<string, any> => JSON.parse(read(path)) as Record<string, any>;
 
 describe("bundle component layout", () => {
-  it("is a bundle-only root with session-pause and session-move patch rows", () => {
+  it("is a bundle-only root with session-pause, session-move, and session-move-tools rows", () => {
     const manifest = json("package.json");
     expect(manifest.name).toBe("@dynastxu/dsh-session-control");
     expect(manifest.dsh.bundle.patch).toBe("./cordis.patch.yml");
@@ -26,20 +27,27 @@ describe("bundle component layout", () => {
     expect([...patch.matchAll(/^\s*- id:\s*(\S+)/gmu)].map((match) => match[1])).toEqual([
       "session-pause",
       "session-move",
+      "session-move-tools",
     ]);
     expect([...patch.matchAll(/^\s+name:\s*"?([^"\s]+)"?/gmu)].map((match) => match[1])).toEqual([
       "@dynastxu/dsh-session-pause",
       "dsh-session-relocate",
+      "@dynastxu/dsh-session-move-tools",
     ]);
     expect(patch).toContain("bridgePrefix: /api/dsh-session-relocate");
+    expect(patch).toMatch(
+      /- id: session-move-tools\n\s+name: "@dynastxu\/dsh-session-move-tools"\n\s+disabled: true/u,
+    );
   });
 
   it("bundles both component packages without publishing them separately", () => {
     const manifest = json("package.json");
     expect(manifest.dependencies["@dynastxu/dsh-session-pause"]).toBe("workspace:*");
+    expect(manifest.dependencies["@dynastxu/dsh-session-move-tools"]).toBe("workspace:*");
     const relocateRange = manifest.dependencies["dsh-session-relocate"] as string;
     expect(relocateRange).toMatch(/^\d+\.\d+\.\d+$/u);
     expect(manifest.bundledDependencies).toEqual([
+      "@dynastxu/dsh-session-move-tools",
       "@dynastxu/dsh-session-pause",
       "dsh-session-relocate",
     ]);
@@ -82,7 +90,28 @@ describe("bundle component layout", () => {
     expect(typeof pauseHost.apply).toBe("function");
   });
 
-  it("keeps the bundle-root description an umbrella and documents both components", () => {
+  it("ships session-move-tools as a disabled-by-default bundled package", async () => {
+    const manifest = json("packages/session-move-tools/package.json");
+    expect(manifest.name).toBe("@dynastxu/dsh-session-move-tools");
+    expect(manifest.dsh.client.platform).toBe("web");
+    expect(manifest.exports["."]).toBe("./lib/index.js");
+    expect(manifest.exports["./client"]).toBe("./lib/client.js");
+    expect(json("packages/session-move-tools/locale/zh.json").meta.title).toBe("会话搬移工具");
+    expect(json("packages/session-move-tools/locale/en.json").meta.title).toBe(
+      "Session move tools",
+    );
+    expect(existsSync(join(root, "packages/session-move-tools/icon.svg"))).toBe(true);
+    expect(existsSync(join(root, "packages/session-move-tools/lib/index.js"))).toBe(true);
+    expect(existsSync(join(root, "packages/session-move-tools/lib/client.js"))).toBe(true);
+    const installed = json("node_modules/@dynastxu/dsh-session-move-tools/package.json");
+    expect(installed.name).toBe("@dynastxu/dsh-session-move-tools");
+    const host = await import("../packages/session-move-tools/src/index");
+    expect(host.name).toBe("session-move-tools");
+    expect(host.inject).toEqual(["tools", "workspaceRegistry", "sessionPersistence"]);
+    expect(host.MOVE_WORKSPACE_TOOL_NAME).toBe("move_session_workspace");
+  });
+
+  it("keeps the bundle-root description an umbrella and carries upstream notices", () => {
     const zhRoot = json("locale/zh.json").meta as Record<string, string>;
     const enRoot = json("locale/en.json").meta as Record<string, string>;
     expect(zhRoot.title).toBe("会话控制组件集");

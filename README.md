@@ -12,7 +12,7 @@ Pause a running conversation and the subagents working for it safely: they stop 
 
 ### Cross-workspace relocation
 
-Move a conversation from one workspace to another through the sidebar menu, by drag-and-drop, in bulk with multi-select, or from the workspace chip above the input box. Open and running conversations can be moved as well. This component uses the upstream [dsh-session-relocate](https://github.com/DDDMUC/dsh-session-relocate) package unmodified; see its repository for details.
+Move a conversation from one workspace to another through the sidebar menu, by drag-and-drop, in bulk with multi-select, or from the workspace chip above the input box. Open and running conversations can be moved as well. This component uses the upstream [dsh-session-relocate](https://github.com/DDDMUC/dsh-session-relocate) package; only its settings-slot keys are adapted so its settings appear here. See the upstream repository for details.
 
 ## Files
 
@@ -35,4 +35,4 @@ pnpm test          # vitest
 pnpm check         # typecheck + lint + format:check + build + test
 ```
 
-The root package is a bundle only. Both components are included in the published tarball through `dependencies` + `bundledDependencies`: the local `@dynastxu/dsh-session-pause` package and the upstream `dsh-session-relocate` package. `pnpm pack` rewrites `workspace:*` to the component's actual version, so release with `pnpm pack`/`pnpm publish` rather than `npm pack`. The DSH packages in `devDependencies` are type-only and track the current DSH release line.
+The root package is a bundle only. Both components are included in the published tarball through `dependencies` + `bundledDependencies`: the local `@dynastxu/dsh-session-pause` package and the upstream `dsh-session-relocate` package. Before build and pack, `scripts/patch-relocate-client.mjs` rewrites only the upstream client's Plugins-page settings slot keys to this bundle's package name and `session-move` row id; all other upstream code stays unchanged. `pnpm pack` rewrites `workspace:*` to the component's actual version, so release with `pnpm pack`/`pnpm publish` rather than `npm pack`. The DSH packages in `devDependencies` are type-only and track the current DSH release line.

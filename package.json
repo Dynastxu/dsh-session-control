@@ -41,13 +41,14 @@
     "access": "public"
   },
   "scripts": {
-    "build": "pnpm --filter @dynastxu/dsh-session-pause build && vite build",
+    "build": "node scripts/patch-relocate-client.mjs && pnpm --filter @dynastxu/dsh-session-pause build && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "lint": "oxlint .",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm build && pnpm test"
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm build && pnpm test",
+    "prepack": "node scripts/patch-relocate-client.mjs"
   },
   "dependencies": {
     "@dynastxu/dsh-session-pause": "workspace:*",

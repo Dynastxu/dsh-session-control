@@ -12,7 +12,7 @@
 
 ### 跨工作区会话搬移
 
-通过侧边栏菜单、拖拽、多选批量，或输入框上方的工作区按钮，把对话从一个工作区移动到另一个工作区；打开中和正在运行的对话也可以搬移。该组件直接使用上游 [dsh-session-relocate](https://github.com/DDDMUC/dsh-session-relocate) 包，未经修改，详细说明请见其仓库。
+通过侧边栏菜单、拖拽、多选批量，或输入框上方的工作区按钮，把对话从一个工作区移动到另一个工作区；打开中和正在运行的对话也可以搬移。该组件直接使用上游 [dsh-session-relocate](https://github.com/DDDMUC/dsh-session-relocate) 包，仅适配了设置项的槽位 key 让设置页能够显示；详细说明请见其仓库。
 
 ## 文件
 
@@ -35,4 +35,4 @@ pnpm test          # vitest
 pnpm check         # typecheck + lint + format:check + build + test
 ```
 
-根包只做 bundle。两个组件均通过 `dependencies` + `bundledDependencies` 打进发布 tarball：本地的 `@dynastxu/dsh-session-pause` 包和上游的 `dsh-session-relocate` 包。`pnpm pack` 会把 `workspace:*` 改写成组件的实际版本，因此发布请使用 `pnpm pack`/`pnpm publish`，不要直接用 `npm pack`。`devDependencies` 中的 DSH 包只用于类型，并与当前 DSH 发行版本保持一致。
+根包只做 bundle。两个组件均通过 `dependencies` + `bundledDependencies` 打进发布 tarball：本地的 `@dynastxu/dsh-session-pause` 包和上游的 `dsh-session-relocate` 包。构建和打包前，`scripts/patch-relocate-client.mjs` 只会把上游客户端里插件设置页的槽位 key 改写为本 bundle 的包名和 `session-move` 行 id，其余上游代码保持不变。`pnpm pack` 会把 `workspace:*` 改写成组件的实际版本，因此发布请使用 `pnpm pack`/`pnpm publish`，不要直接用 `npm pack`。`devDependencies` 中的 DSH 包只用于类型，并与当前 DSH 发行版本保持一致。

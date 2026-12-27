@@ -105,7 +105,7 @@ jobs:
         run: pnpm pack --pack-destination dist
 
       - name: Publish to npm
-        run: npm publish dist/*.tgz --access public --tag "${{ needs.meta.outputs.dist_tag }}"
+        run: npm publish ./dist/*.tgz --access public --tag "${{ needs.meta.outputs.dist_tag }}"
 
   publish-github-packages:
     name: Publish to GitHub Packages

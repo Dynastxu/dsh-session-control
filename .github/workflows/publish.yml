@@ -139,3 +139,32 @@ jobs:
         run: pnpm publish --no-git-checks --tag "${{ needs.meta.outputs.dist_tag }}"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  github-release:
+    name: Create GitHub release
+    needs: [meta, publish-npm, publish-github-packages]
+    if: always() && github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v') && (needs.publish-npm.result == 'success' || needs.publish-github-packages.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; skipping."
+            exit 0
+          fi
+          flags=(--title "$TAG" --generate-notes --verify-tag)
+          if [[ "$TAG" == v*-* ]]; then
+            flags+=(--prerelease)
+            echo "Prerelease tag detected: $TAG"
+          fi
+          gh release create "$TAG" "${flags[@]}"

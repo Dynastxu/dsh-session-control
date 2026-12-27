@@ -56,9 +56,8 @@ describe("bundle component layout", () => {
     expect(existsSync(join(root, "node_modules/dsh-session-relocate/lib/client.js"))).toBe(true);
     const relocateClient = read("node_modules/dsh-session-relocate/lib/client.js");
     expect(relocateClient).toContain("@dynastxu/dsh-session-control#session-move");
-    expect(relocateClient).toContain(
-      "key: '@dynastxu/dsh-session-control', id: 'session-relocate-children-bundle'",
-    );
+    expect(relocateClient).not.toContain("plugins.bundle.config");
+    expect(relocateClient).toContain("plugins.row.config");
     expect(relocateClient).not.toContain("dsh-session-relocate#session-relocate");
     expect(manifest.scripts.prepack).toBe("node scripts/patch-relocate-client.mjs");
     expect(existsSync(join(root, "node_modules/dsh-session-relocate/src/plugin.js"))).toBe(true);

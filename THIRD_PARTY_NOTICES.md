@@ -6,8 +6,9 @@ The cross-workspace relocation component is provided by the npm package
 [`dsh-session-relocate`](https://github.com/DDDMUC/dsh-session-relocate) (the version is
 declared in this package's `package.json` under `dependencies`), which this package bundles
 as a runtime dependency (`bundledDependencies`). The only change is that the
-upstream client's Plugins-page settings slot keys are adapted at build/pack time
-to this bundle's package name and `session-move` row id (see
+upstream client's Plugins-page settings are attached at build/pack time to this
+bundle's `session-move` component row, and its bundle-level settings
+registration is omitted to avoid conflicts with other components (see
 `scripts/patch-relocate-client.mjs`); all other upstream code is unchanged.
 The upstream project is distributed under the MIT License:
 
